@@ -67,7 +67,7 @@ See `docs/TESTING.md`. Run `mvn test` for unit tests, then `scripts\smoke-test.p
 The `android/` module wraps the same tested web app in a native shell + WebView. Set the backend URL once in `android/app/src/main/res/values/strings.xml` (`http://localhost:8080` for emulator use), then run `scripts\build-apk.ps1`. The installable APK is copied to `apk\LifeLineBloodBank.apk`. See `android\README.md` for install steps and the physical-device LAN URL note.
 
 ## UML diagrams
-Valid PlantUML sources are in `docs/uml/`: use case, class, activity, sequence and component diagrams. Java classes and table mappings follow the class diagram.
+The StarUML project `docs/uml/BloodBank-UML-Diagrams.mdj` contains all eight diagrams: use case, class, sequence, activity, statechart, component, deployment and ER. PlantUML sources for the first five remain in `docs/uml/`. See `docs/uml/README.md` for open/regenerate instructions.
 
 ## Database tables
 `blood_groups`, `users`, `donors`, `hospitals`, `blood_inventory`, `donations`, `blood_requests` — with primary keys, foreign keys, unique constraints and check constraints defined in `src/main/resources/db/schema.sql`.

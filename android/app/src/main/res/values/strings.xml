@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LifeLine Blood Bank</string>
+    <string name="backend_base_url">http://localhost:8080</string>
+    <string name="home_title">LifeLine Blood Bank</string>
+    <string name="home_subtitle">Donate blood. Save lives.</string>
+    <string name="status_checking">Checking server at %s…</string>
+    <string name="status_online">Server online - ready to continue</string>
+    <string name="status_offline">Server unreachable - start the Spring Boot app first</string>
+    <string name="admin_portal">Admin Portal</string>
+    <string name="donor_portal">Donor Portal</string>
+    <string name="hospital_portal">Hospital Portal</string>
+    <string name="register_donor">Register as Donor</string>
+    <string name="register_hospital">Register as Hospital</string>
+    <string name="backend_hint">Backend: %s (emulator localhost)</string>
+    <string name="web_home">Home</string>
+    <string name="web_title">LifeLine Blood Bank</string>
+    <string name="web_error_title">Cannot reach the blood bank server</string>
+    <string name="web_error_body">Make sure the Spring Boot app is running on %s, then press Home and try again.</string>
+</resources>

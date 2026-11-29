@@ -1,0 +1,26 @@
+@startuml
+title Blood Bank Management System - Component Diagram
+skinparam componentStyle rectangle
+
+actor "Browser\n(HTML/CSS/JS/Bootstrap)" as Browser
+
+package "Spring Boot Application" {
+    component "Spring Security Filter Chain\n(session + CSRF + BCrypt)" as Security
+    component "Controllers\nAuth / Admin / Donor / Hospital" as Controllers
+    component "Services\n@Transactional business logic" as Services
+    component "Repositories\nSpring Data JPA" as Repositories
+    component "DTOs + Bean Validation\nGlobalExceptionHandler" as Support
+    component "Entity Model\n7 JPA entities" as Entities
+}
+
+database "MySQL 8\nbloodbank_db" as MySQL
+
+Browser --> Security : HTTP + session cookie + XSRF token
+Security --> Controllers : authorized request
+Controllers --> Support : validate / map DTO
+Controllers --> Services : call use case
+Services --> Repositories : persist / query
+Repositories --> Entities : ORM mapping
+Entities --> MySQL : JDBC / Hibernate
+Services ..> Security : password hashing via BCryptPasswordEncoder
+@enduml

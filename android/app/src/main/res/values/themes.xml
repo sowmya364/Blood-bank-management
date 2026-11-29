@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LifeLine" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/blood_red</item>
+        <item name="android:colorPrimaryDark">@color/blood_red_dark</item>
+        <item name="android:colorAccent">@color/blood_red</item>
+        <item name="android:windowBackground">@color/light_grey</item>
+        <item name="android:textColorPrimary">@color/dark_text</item>
+    </style>
+</resources>

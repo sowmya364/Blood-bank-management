@@ -1,0 +1,39 @@
+@startuml
+title Blood Bank Management System - Activity Diagram
+start
+:Open homepage;
+:Login / Register;
+if (Authenticated?) then (no)
+    :Show error message;
+    stop
+else (yes)
+endif
+if (Role?) then (DONOR)
+    :Open donor dashboard;
+    :Update profile / select blood group;
+    :Submit donation availability;
+    :View donation history;
+else (HOSPITAL)
+    :Open hospital dashboard;
+    :Search blood availability;
+    :Submit blood request;
+    :Track request status;
+else (ADMIN)
+    :Open admin dashboard with statistics;
+    :Manage donors / hospitals / inventory;
+    :Review pending blood requests;
+    if (Decision?) then (APPROVE)
+        :Check inventory for blood group;
+        if (Enough units?) then (yes)
+            :Decrement inventory;
+            :Set request APPROVED;
+        else (no)
+            :Set request REJECTED with reason;
+        endif
+    else (REJECT)
+        :Set request REJECTED with remarks;
+    endif
+endif
+:Transaction committed to MySQL;
+stop
+@enduml

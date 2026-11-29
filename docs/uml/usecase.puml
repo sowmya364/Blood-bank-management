@@ -1,0 +1,55 @@
+@startuml
+title Blood Bank Management System - Use Case Diagram
+left to right direction
+
+actor "Admin" as ADMIN
+actor "Donor" as DONOR
+actor "Hospital" as HOSPITAL
+
+rectangle "Blood Bank Management System" {
+    usecase "Secure Login" as UC_LOGIN
+    usecase "View Dashboard Statistics" as UC_DASH
+    usecase "Manage Donors" as UC_DONORS
+    usecase "Manage Hospitals" as UC_HOSPITALS
+    usecase "Manage Blood Inventory" as UC_INVENTORY
+    usecase "View Blood Requests" as UC_VIEW_REQ
+    usecase "Approve / Reject Request" as UC_DECIDE
+    usecase "View Donation Records" as UC_DONATIONS
+
+    usecase "Register" as UC_REGISTER
+    usecase "Update Personal Profile" as UC_PROFILE
+    usecase "Select Blood Group" as UC_BLOOD_GROUP
+    usecase "Submit Donation Availability" as UC_AVAILABILITY
+    usecase "View Donation History" as UC_HISTORY
+
+    usecase "Search Blood Availability" as UC_SEARCH
+    usecase "Submit Blood Request" as UC_REQUEST
+    usecase "Track Request Status" as UC_TRACK
+}
+
+ADMIN --> UC_LOGIN
+ADMIN --> UC_DASH
+ADMIN --> UC_DONORS
+ADMIN --> UC_HOSPITALS
+ADMIN --> UC_INVENTORY
+ADMIN --> UC_VIEW_REQ
+ADMIN --> UC_DECIDE
+ADMIN --> UC_DONATIONS
+
+DONOR --> UC_LOGIN
+DONOR --> UC_REGISTER
+DONOR --> UC_PROFILE
+DONOR --> UC_BLOOD_GROUP
+DONOR --> UC_AVAILABILITY
+DONOR --> UC_HISTORY
+
+HOSPITAL --> UC_LOGIN
+HOSPITAL --> UC_REGISTER
+HOSPITAL --> UC_SEARCH
+HOSPITAL --> UC_REQUEST
+HOSPITAL --> UC_TRACK
+
+UC_DECIDE ..> UC_INVENTORY : <<include>> (on approve)
+UC_AVAILABILITY ..> UC_BLOOD_GROUP : <<include>>
+UC_REQUEST ..> UC_SEARCH : <<include>>
+@enduml

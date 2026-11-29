@@ -1,0 +1,123 @@
+@startuml
+title Blood Bank Management System - Class Diagram
+skinparam classAttributeIconSize 0
+
+package "com.college.bloodbank.shared" {
+    enum Role {
+        ADMIN
+        DONOR
+        HOSPITAL
+    }
+    enum RequestStatus {
+        PENDING
+        APPROVED
+        REJECTED
+        FULFILLED
+    }
+}
+
+package "com.college.bloodbank.user" {
+    class User {
+        -Long id
+        -String email
+        -String passwordHash
+        -Role role
+        -boolean enabled
+        -LocalDateTime createdAt
+        +getAuthorities()
+    }
+}
+
+package "com.college.bloodbank.bloodgroup" {
+    class BloodGroup {
+        -String code
+        -String name
+        -int sortOrder
+    }
+}
+
+package "com.college.bloodbank.donor" {
+    class Donor {
+        -Long id
+        -User user
+        -String fullName
+        -String phone
+        -String address
+        -String city
+        -BloodGroup bloodGroup
+        -LocalDate dateOfBirth
+        -boolean available
+        -LocalDateTime createdAt
+    }
+}
+
+package "com.college.bloodbank.hospital" {
+    class Hospital {
+        -Long id
+        -User user
+        -String name
+        -String licenseNumber
+        -String address
+        -String city
+        -String contactPerson
+        -String phone
+        -LocalDateTime createdAt
+    }
+}
+
+package "com.college.bloodbank.inventory" {
+    class BloodInventory {
+        -Long id
+        -BloodGroup bloodGroup
+        -int unitsAvailable
+        -LocalDateTime updatedAt
+        +boolean hasEnough(int units)
+    }
+}
+
+package "com.college.bloodbank.donation" {
+    class Donation {
+        -Long id
+        -Donor donor
+        -BloodGroup bloodGroup
+        -int units
+        -LocalDate donationDate
+        -String status
+        -String notes
+        -LocalDateTime createdAt
+    }
+}
+
+package "com.college.bloodbank.request" {
+    class BloodRequest {
+        -Long id
+        -Hospital hospital
+        -BloodGroup bloodGroup
+        -int units
+        -String urgency
+        -RequestStatus status
+        -LocalDateTime requestDate
+        -LocalDateTime approvedAt
+        -String remarks
+        -User reviewedBy
+    }
+}
+
+User "1" -- "0..1" Donor : registers >
+User "1" -- "0..1" Hospital : registers >
+User "1" -- "0..*" BloodRequest : reviews >
+BloodGroup "1" -- "0..*" Donor : classifies >
+BloodGroup "1" -- "0..*" Donation : classifies >
+BloodGroup "1" -- "0..*" BloodRequest : classifies >
+BloodGroup "1" -- "1" BloodInventory : stocked as >
+Donor "1" -- "0..*" Donation : makes >
+Hospital "1" -- "0..*" BloodRequest : submits >
+User ..> Role : uses >
+BloodRequest ..> RequestStatus : has >
+
+note right of Donor
+  Entity maps to table: donors
+  JSON DTOs and DonorService/DonorController
+  live in the same feature package.
+end note
+@enduml

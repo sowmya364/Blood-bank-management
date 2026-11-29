@@ -1,0 +1,42 @@
+@startuml
+title Blood Bank Management System - Sequence Diagram (Hospital Request + Admin Approval)
+actor Hospital
+participant "HospitalController" as HC
+participant "RequestService" as RS
+participant "BloodRequestRepository" as BR
+participant "BloodInventoryRepository" as IR
+database "MySQL" as DB
+actor Admin
+participant "AdminController" as AC
+
+Hospital -> HC : POST /api/hospital/requests
+HC -> RS : createRequest(dto, hospitalId)
+RS -> IR : findByBloodGroup(code)
+IR -> DB : SELECT blood_inventory
+DB --> IR : row
+RS -> RS : validate units > 0
+RS -> BR : save(BloodRequest PENDING)
+BR -> DB : INSERT blood_requests
+DB --> BR : saved id
+BR --> RS : request
+RS --> HC : RequestResponse
+HC --> Hospital : 201 Created + status PENDING
+
+Admin -> AC : POST /api/admin/requests/{id}/decision
+AC -> RS : decide(id, APPROVE, reviewer)
+RS -> BR : findById(id)
+BR -> DB : SELECT blood_requests
+RS -> IR : findByBloodGroup(code)
+IR -> DB : SELECT ... FOR UPDATE
+RS -> RS : check units (transaction)
+alt enough stock
+    RS -> IR : save(decremented inventory)
+    IR -> DB : UPDATE blood_inventory
+    RS -> BR : save(request APPROVED)
+else insufficient stock
+    RS -> BR : save(request REJECTED + reason)
+end
+BR -> DB : UPDATE blood_requests
+RS --> AC : RequestResponse
+AC --> Admin : 200 OK + final status
+@enduml

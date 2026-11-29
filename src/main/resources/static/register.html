@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Register | LifeLine Blood Bank</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar bb-navbar">
+    <div class="container"><a class="navbar-brand" href="/index.html">🩸 LifeLine Blood Bank</a></div>
+</nav>
+
+<main class="auth-wrapper">
+    <div class="auth-card card bb-card" style="max-width:680px">
+        <div class="card-header">
+            <h2>Create Account</h2>
+            <p class="text-muted mb-0">Register as a donor or a hospital</p>
+        </div>
+        <div class="card-body">
+            <div id="alertBox" class="alert bb-alert"></div>
+            <ul class="nav nav-pills nav-fill mb-4" role="tablist">
+                <li class="nav-item"><button class="nav-link active btn-outline-bb" data-bs-toggle="pill" data-bs-target="#donorTab" type="button">I am a Donor</button></li>
+                <li class="nav-item"><button class="nav-link btn-outline-bb" data-bs-toggle="pill" data-bs-target="#hospitalTab" type="button">I am a Hospital</button></li>
+            </ul>
+
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="donorTab">
+                    <form id="donorForm" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6"><label class="form-label">Full name</label><input id="fullName" class="form-control" required></div>
+                            <div class="col-md-6"><label class="form-label">Email</label><input id="regEmail" type="email" class="form-control" required></div>
+                            <div class="col-md-6"><label class="form-label">Password (min 8 chars)</label><input id="regPassword" type="password" class="form-control" minlength="8" required></div>
+                            <div class="col-md-6"><label class="form-label">Phone</label><input id="regPhone" class="form-control" required></div>
+                            <div class="col-md-6"><label class="form-label">City</label><input id="regCity" class="form-control" required></div>
+                            <div class="col-md-6"><label class="form-label">Blood group</label><select id="regBloodGroup" class="form-select" data-groups required><option value="">Select...</option></select></div>
+                            <div class="col-12"><label class="form-label">Address</label><input id="regAddress" class="form-control" required></div>
+                            <div class="col-md-6"><label class="form-label">Date of birth (optional)</label><input id="regDob" type="date" class="form-control"></div>
+                        </div>
+                        <button type="submit" class="btn btn-bb w-100 mt-4">Register as Donor</button>
+                    </form>
+                </div>
+
+                <div class="tab-pane fade" id="hospitalTab">
+                    <form id="hospitalForm" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6"><label class="form-label">Hospital name</label><input id="hospName" class="form-control" required></div>
+                            <div class="col-md-6"><label class="form-label">License number</label><input id="licenseNumber" class="form-control" required></div>
+                            <div class="col-md-6"><label class="form-label">Email</label><input id="regHospEmail" type="email" class="form-control" required></div>
+                            <div class="col-md-6"><label class="form-label">Password (min 8 chars)</label><input id="regHospPassword" type="password" class="form-control" minlength="8" required></div>
+                            <div class="col-md-6"><label class="form-label">Contact person</label><input id="contactPerson" class="form-control" required></div>
+                            <div class="col-md-6"><label class="form-label">Phone</label><input id="hospPhone" class="form-control" required></div>
+                            <div class="col-md-6"><label class="form-label">City</label><input id="hospCity" class="form-control" required></div>
+                            <div class="col-12"><label class="form-label">Address</label><input id="hospAddress" class="form-control" required></div>
+                        </div>
+                        <button type="submit" class="btn btn-bb w-100 mt-4">Register Hospital</button>
+                    </form>
+                </div>
+            </div>
+
+            <p class="text-center text-muted mt-4 mb-0">Already registered? <a href="/login.html" class="text-danger fw-bold">Sign in</a></p>
+        </div>
+    </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

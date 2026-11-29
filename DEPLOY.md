@@ -1,6 +1,6 @@
 # Vercel deployment
 
-`Dockerfile.vercel` builds the Spring Boot JAR and serves the complete web app (HTML/CSS/JS + APIs) from one container. Vercel detects this file automatically.
+The root `Dockerfile` builds the Spring Boot JAR and serves the complete web app (HTML/CSS/JS + APIs) from one container. In Vercel project settings, set **Framework Preset** to **Container** so the Dockerfile is used.
 
 ## Required Vercel environment variables
 Set these in the Vercel project settings (never in source):

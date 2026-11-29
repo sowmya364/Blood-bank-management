@@ -21,7 +21,7 @@ It contains all eight diagrams required for the SE report:
 2. Open `docs/uml/BloodBank-UML-Diagrams.mdj`.
 3. Expand **Blood Bank Management System** and **Blood Bank Database** in Model Explorer.
 4. Double-click any diagram to open it.
-5. Export as PNG/PDF from `File > Export` for the report.
+5. Export as PNG/PDF from `File > Export` for the report, or use the already generated `BloodBank-UML-Diagrams.pdf`.
 
 ## Source of truth
 

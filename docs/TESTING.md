@@ -10,7 +10,7 @@ $env:ADMIN_PASSWORD = '<the ADMIN_PASSWORD used at first startup>'
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\smoke-test.ps1
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\negative-tests.ps1
 ```
-- `smoke-test.ps1`: admin login, donor registration/profile/availability/donation, admin approval and stock increase, hospital registration/search/request, admin approval and stock decrease, role restriction.
+- `smoke-test.ps1`: admin login, donor registration/profile/availability/donation, admin approval and stock increase, hospital registration/search/request, admin approval and stock decrease, role restriction. Test account passwords are generated per run, not stored in source.
 - `negative-tests.ps1`: all 8 blood groups (including AB+ / AB-), duplicate email (409), invalid group and zero units (400), wrong password (401), missing CSRF token (403), role restrictions (401/403), double decisions (400), rejection remarks, and insufficient-stock auto-rejection.
 
 Both scripts passed against MySQL 8 on 29 Nov 2026, and all three dashboards were exercised in Chromium: registration, login, profile save, availability, donation submission, blood search, request submission and request tracking, with no console errors.

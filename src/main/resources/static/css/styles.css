@@ -45,6 +45,7 @@ body {
 
 .auth-wrapper { min-height: calc(100vh - 120px); display: flex; align-items: center; padding: 40px 0; }
 .auth-card { max-width: 520px; width: 100%; margin: auto; }
+.auth-card--wide { max-width: 680px; }
 .auth-card .card-header { background: #fff; border-bottom: 2px solid var(--bb-red-light); padding: 24px; text-align: center; }
 .auth-card .card-header h2 { color: var(--bb-red); font-weight: 800; margin: 0; }
 .auth-card .card-body { padding: 28px; }

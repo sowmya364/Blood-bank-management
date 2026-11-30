@@ -7,6 +7,14 @@ College PBA project covering **Software Engineering**, **Object-Oriented Program
 - Spring Data JPA / Hibernate, MySQL 8
 - HTML5, CSS3, JavaScript, Bootstrap 5
 
+## Published demo
+- Live app: https://blood-bank-management-chi.vercel.app/
+- Source: https://github.com/sowmya364/Blood-bank-management
+- StarUML project: https://raw.githubusercontent.com/sowmya364/Blood-bank-management/main/docs/uml/BloodBank-UML-Diagrams.mdj
+- UML PDF: https://raw.githubusercontent.com/sowmya364/Blood-bank-management/main/docs/uml/BloodBank-UML-Diagrams.pdf
+
+The public demo currently uses the in-memory H2 fallback configured in Vercel, so data resets on redeploy. Set `DB_JDBC_URL` to a cloud MySQL URL for persistent data. Admin credentials are supplied only through Vercel environment variables (`ADMIN_EMAIL`, `ADMIN_PASSWORD`).
+
 ## Prerequisites
 - JDK 17 (`C:\tools\jdk-17.0.21.1+2` on this machine)
 - Maven 3.9.9 (`C:\tools\apache-maven-3.9.9`)
